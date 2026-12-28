@@ -6,6 +6,8 @@ By **Meanderpaul_gaming** · [Watch the Short on YouTube](https://youtube.com/sh
 
 The Steam and GOG versions of Assassin's Creed (2008) often crash the moment you press Play on a current PC, and Xbox One / Series controllers do nothing even though the store page lists controller support. This repo packages a tested fix for both, built around the community's EaglePatch plus a small plugin of my own that fixes the many-core CPU crash on every launch path, including Steam's Play button.
 
+**Get the one-click installer on [itch.io](https://meanderpaul.itch.io/ac1-modern-fix).** This GitHub repo holds the source code: the plugin, the installer script and the docs.
+
 | Problem | Cause | Fixed by |
 |---|---|---|
 | Crashes on launch | The game breaks on CPUs with lots of threads, and tries to reach a Ubisoft server that no longer exists | **AC1AffinityFix** (this repo) + **EaglePatch** |
@@ -14,7 +16,7 @@ The Steam and GOG versions of Assassin's Creed (2008) often crash the moment you
 
 ## One-click install (about 1 minute)
 
-1. Download **AC1ModernFix-Setup** from the [latest release](https://github.com/meanderpaul/AC1-ModernFix/releases/latest).
+1. Download **AC1ModernFix-Setup** from the [AC1 Modern Fix page on itch.io](https://meanderpaul.itch.io/ac1-modern-fix). It's free (name your own price).
 2. Unzip it and run **`AC1ModernFix-Setup.exe`**. Windows may say "Windows protected your PC" because the installer isn't code-signed yet: click **More info → Run anyway**.
 3. Check it found your game folder, click through to **Install**, then tick **Launch Assassin's Creed** on the last page.
 
@@ -29,7 +31,7 @@ You need the **original, unmodified** Steam or GOG game files. EaglePatch checks
 1. **Get the two community files** (official pages only):
    - **EaglePatchAC1.zip** by Sergeanur — [github.com/Sergeanur/EaglePatch/releases](https://github.com/Sergeanur/EaglePatch/releases)
    - **Ultimate-ASI-Loader.zip** by ThirteenAG — [direct download, v4.68](https://github.com/ThirteenAG/Ultimate-ASI-Loader/releases/download/v4.68/Ultimate-ASI-Loader.zip)
-2. **Get AC1AffinityFix** — download `AC1AffinityFix-v1.0.zip` from the [latest release](https://github.com/meanderpaul/AC1-ModernFix/releases/latest) (also in the [`release` folder](release/)).
+2. **Get AC1AffinityFix** — build it from the source in this repo (see [Building from source](docs/BUILDING.md)), or take `AC1AffinityFix.asi` and `AC1AffinityFix.ini` from the [`release` folder](release/).
 3. **Open your game folder.** In Steam: right-click Assassin's Creed → Manage → Browse local files.
 4. Copy **`dinput8.dll`** from the ASI Loader zip into the game folder.
 5. Create a folder called **`scripts`** inside the game folder.
@@ -52,7 +54,7 @@ Assassins Creed\
     └── AC1AffinityFix.ini
 ```
 
-The download zip also has an `install.bat` that checks your folder and copies the AC1AffinityFix files into `scripts` for you.
+The [`release` folder](release/) also has an `install.bat` that checks your folder and copies the AC1AffinityFix files into `scripts` for you.
 
 ## Recommended settings
 
@@ -81,6 +83,10 @@ Other games that crash on many-core CPUs (Prototype, Far Cry 2/3, Child of Light
 ## Uninstall
 
 Delete `dinput8.dll` and the `scripts` folder from the game folder. Nothing else is changed.
+
+## Support
+
+AC1 Modern Fix is free. If it got your game running, a donation on [Ko-fi](https://ko-fi.com/meanderpaul) helps fund more fixes for old PC games.
 
 ## Credits
 
