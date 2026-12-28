@@ -20,6 +20,7 @@ Outputs:
 - `dist/AC1AffinityFix.asi`: the AC1 plugin, a 32-bit Windows DLL of about 2.5 KB that imports only `kernel32.dll`.
 - `dist/ManyCoreFix.asi` / `dist/ManyCoreFix64.asi`: the general many-core fix for 32- and 64-bit games.
 - `dist/tests/ManyCoreFixTest*.exe`: test programs that CI runs on Windows.
+- `dist/tests/ManyCoreFixTestDll*.dll`: stand-ins for a game's engine DLL, loaded by the test program before and after the plugin.
 
 Warnings are treated as errors, and `tools/check-build.sh` runs at the end to check each file's CPU type and that it imports only the expected Windows DLLs. If `./build.sh` finishes, the build is clean.
 
@@ -28,7 +29,7 @@ Warnings are treated as errors, and `tools/check-build.sh` runs at the end to ch
 `.github/workflows/ci.yml` runs on every push and pull request:
 
 1. **Build** on Linux with `./build.sh`.
-2. **Test on Windows:** loads each plugin into `ManyCoreFixTest.exe`, which stands in for a game, with `MaxCPUs=2`. It checks that the affinity is limited and, for ManyCoreFix, that `GetSystemInfo`, `GetNativeSystemInfo`, and `GetActiveProcessorCount` all report 2. Both the 32-bit and 64-bit builds are tested.
+2. **Test on Windows:** loads each plugin into `ManyCoreFixTest.exe`, which stands in for a game, with `MaxCPUs=2`. It checks that the affinity is limited and, for ManyCoreFix, that `GetSystemInfo`, `GetNativeSystemInfo`, and `GetActiveProcessorCount` all report 2, in the exe and in two "engine DLLs": one loaded before the plugin and one loaded after it, through their import tables and through `GetProcAddress`. Both the 32-bit and 64-bit builds are tested.
 
 Pushing a tag such as `v1.1` runs `release.yml`, which builds and publishes the release zips.
 
@@ -37,7 +38,7 @@ Pushing a tag such as `v1.1` runs `release.yml`, which builds and publishes the 
 **Plugin**
 
 1. `llvm-dlltool` creates a minimal `kernel32.lib` import library from `build/kernel32.def`, so no Windows SDK is needed.
-2. `clang` compiles `src/AC1AffinityFix.c` for 32-bit Windows without builtins or stack probes.
+2. `clang` compiles `src/AC1AffinityFix.c` for 32-bit Windows without builtins or stack probes. ManyCoreFix is built the same way from `src/manycorefix/ManyCoreFix.c`, which uses the import-patching engine in `src/common/fixcore.h` (shared with Prototype Modern Fix and Prototype 2 Modern Fix).
 3. `lld-link` links it as a DLL with `DllMain` as the entry point and no default libraries.
 
 **Installers** (`installer/AC1ModernFix.iss`, `installer/ManyCoreFix.iss`)

@@ -4,10 +4,22 @@
 
 Many games from roughly 2005–2014 were written for 2–4 core CPUs. On a modern 12, 16, 24 or 32-thread CPU they crash on launch, on the first loading screen, or when you start a new game. The usual workaround is limiting cores in Task Manager or with a `start /affinity` shortcut, but that has to be redone every launch and Steam's Play button skips it.
 
+> [!IMPORTANT]
+> **ManyCoreFix only fixes the multi-core / thread-count crash.** It does not fix any of a game's other modern-PC bugs. Assassin's Creed (AC1), Prototype and Prototype 2 have more problems than that, so use their dedicated fix instead:
+>
+> | Game | Use this instead |
+> |---|---|
+> | Assassin's Creed: Director's Cut | [AC1 Modern Fix](../README.md) (this repo) |
+> | Prototype (2009) | [Prototype Modern Fix](https://github.com/meanderpaul/Prototype-ModernFix) |
+> | Prototype 2 (2012) | [Prototype 2 Modern Fix](https://github.com/meanderpaul/Prototype2-ModernFix) |
+>
+> Don't install ManyCoreFix in a game that has one of those.
+
 ManyCoreFix is a tiny plugin, grown out of [AC1AffinityFix](HOW-IT-WORKS.md), that applies the fix from inside the game on every launch:
 
 1. **Limits the game to `MaxCPUs` threads** (CPU affinity).
 2. **Makes the game see only `MaxCPUs` CPUs** (`SpoofCPUCount=1`). Some games crash just from *counting* too many CPUs, even when limited. ManyCoreFix makes `GetSystemInfo`, `GetNativeSystemInfo`, `GetActiveProcessorCount` and `GetMaximumProcessorCount` report the lower number to the game.
+   - Since 1.1 this reaches the game's **own DLLs** too (`PatchDLLs=1`), not just its exe. Many engines count CPUs inside a DLL (Prototype's `prototypeenginef.dll`, for example). ManyCoreFix patches every DLL loaded from the game folder or a folder inside it, catches DLLs the game loads later, and also covers code that looks the functions up at runtime with `GetProcAddress`. `ExtraDLLs` adds DLLs from anywhere else.
 
 It changes no game files, and CI tests it on Windows on every build (see [`tests/`](../tests)).
 
@@ -39,6 +51,8 @@ To try a different number, run it again. To remove it, uninstall **ManyCoreFix**
 | `Enabled` | 1 | 0 turns the plugin off |
 | `MaxCPUs` | 8 | Threads the game may use. Still crashing? Try 4, then 2 |
 | `SpoofCPUCount` | 1 | Make the game see only `MaxCPUs` CPUs |
+| `PatchDLLs` | 1 | 1 = the spoof also reaches every DLL in the game folder, including ones loaded later. 0 = exe only (1.0 behaviour) |
+| `ExtraDLLs` | *(empty)* | More DLLs to patch by file name, comma-separated, e.g. `engine.dll,physics.dll` |
 | `Log` | 1 | Write a log each launch |
 
 ## Games to try it on
@@ -47,7 +61,8 @@ To try a different number, run it again. To remove it, uninstall **ManyCoreFix**
 
 | Game | Reported problem | Suggested start |
 |---|---|---|
-| Prototype (2009) | Crashes at the first loading screen after New Game on CPUs with more than 4 cores / 8 threads | `MaxCPUs=4` |
+| Prototype (2009) | Use [Prototype Modern Fix](https://github.com/meanderpaul/Prototype-ModernFix) instead: it fixes this crash and the game's other modern-PC bugs | — |
+| Prototype 2 (2012) | Use [Prototype 2 Modern Fix](https://github.com/meanderpaul/Prototype2-ModernFix) instead | — |
 | Far Cry 2 | Won't launch on high-core CPUs | `MaxCPUs=8` |
 | Far Cry 3 | Won't launch on high-core CPUs | `MaxCPUs=8` |
 | Rocksmith 2014 Remastered | Won't launch on high-core CPUs | `MaxCPUs=8` |
@@ -57,5 +72,7 @@ To try a different number, run it again. To remove it, uninstall **ManyCoreFix**
 
 ## Limits
 
-- Only the game's main exe is patched. A game that reads the CPU count from one of its own DLLs, or through `GetLogicalProcessorInformation`, still sees the real number. The affinity limit still applies.
+- **CPU count only.** ManyCoreFix does nothing about a game's other bugs (controllers, frame rate, dead online servers, resolution). Use a game's dedicated fix where there is one (see the top of this page).
+- The spoof covers the exe and the DLLs in the game folder (plus `ExtraDLLs`). A game that reads the CPU count through `GetLogicalProcessorInformation`, CPUID, or a DLL outside the game folder that isn't in `ExtraDLLs` still sees the real number. The affinity limit still applies.
+- A DLL that counts CPUs while it is first loading (in its own startup code, before Ultimate ASI Loader loads plugins) sees the real number.
 - Some anti-cheat systems block injected plugins. Don't use it in online games.
