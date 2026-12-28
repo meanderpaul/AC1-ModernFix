@@ -1,6 +1,5 @@
 ; AC1 Modern Fix installer, built with Inno Setup 6 (https://jrsoftware.org/isinfo.php).
 ; Build: ISCC.exe installer\AC1ModernFix.iss   (after ./build.sh has made dist\AC1AffinityFix.asi)
-; GitHub Actions builds it on a Windows runner; see .github/workflows/ci.yml.
 ;
 ; What it does:
 ;   - finds Assassin's Creed: Director's Cut (Steam library folders, GOG), or lets the user browse

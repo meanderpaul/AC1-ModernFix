@@ -21,7 +21,7 @@ ManyCoreFix is a tiny plugin, grown out of [AC1AffinityFix](HOW-IT-WORKS.md), th
 2. **Makes the game see only `MaxCPUs` CPUs** (`SpoofCPUCount=1`). Some games crash just from *counting* too many CPUs, even when limited. ManyCoreFix makes `GetSystemInfo`, `GetNativeSystemInfo`, `GetActiveProcessorCount` and `GetMaximumProcessorCount` report the lower number to the game.
    - Since 1.1 this reaches the game's **own DLLs** too (`PatchDLLs=1`), not just its exe. Many engines count CPUs inside a DLL (Prototype's `prototypeenginef.dll`, for example). ManyCoreFix patches every DLL loaded from the game folder or a folder inside it, catches DLLs the game loads later, and also covers code that looks the functions up at runtime with `GetProcAddress`. `ExtraDLLs` adds DLLs from anywhere else.
 
-It changes no game files, and CI tests it on Windows on every build (see [`tests/`](../tests)).
+It changes no game files, and it has its own Windows test program (see [`tests/`](../tests) and [Building](BUILDING.md)).
 
 ## Install
 

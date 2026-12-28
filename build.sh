@@ -3,10 +3,10 @@
 #   dist/AC1AffinityFix.asi        AC1 plugin (32-bit)
 #   dist/ManyCoreFix.asi           many-core fix for 32-bit games
 #   dist/ManyCoreFix64.asi         many-core fix for 64-bit games
-#   dist/tests/ManyCoreFixTest*.exe  test programs, run by CI on Windows
+#   dist/tests/ManyCoreFixTest*.exe  test programs, run on Windows (see docs/BUILDING.md)
 #   dist/tests/ManyCoreFixTestDll*.dll  "engine DLLs" the test program loads before and after the plugin
 # Warnings are errors, so a build either comes out clean or fails.
-# The AC1 installer (installer/AC1ModernFix.iss) is built afterwards with Inno Setup on Windows (CI does it).
+# The installers (installer/*.iss) are built afterwards with Inno Setup on Windows.
 set -e
 cd "$(dirname "$0")"
 LLVM_BIN="${LLVM_BIN:-$(dirname "$(command -v lld-link || echo /usr/lib/llvm-18/bin/lld-link)")}"

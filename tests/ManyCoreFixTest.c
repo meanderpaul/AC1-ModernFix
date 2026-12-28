@@ -1,4 +1,4 @@
-/* ManyCoreFixTest.exe - automated check for ManyCoreFix.asi, run on a Windows CI machine.
+/* ManyCoreFixTest.exe - automated check for ManyCoreFix.asi, run on a Windows PC.
    Stands in for a game: it imports GetSystemInfo etc. like a game exe does, loads one "engine DLL"
    (ManyCoreFixTestDll), loads the plugin, then loads a second engine DLL the way a game loads one
    later. It checks the plugin limited the affinity and the CPU count that this exe and both DLLs
