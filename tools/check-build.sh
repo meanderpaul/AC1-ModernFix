@@ -22,4 +22,8 @@ check dist/ManyCoreFix.asi IMAGE_FILE_MACHINE_I386 "kernel32.dll"
 check dist/ManyCoreFix64.asi IMAGE_FILE_MACHINE_AMD64 "kernel32.dll"
 check dist/tests/ManyCoreFixTest.exe IMAGE_FILE_MACHINE_I386 "kernel32.dll"
 check dist/tests/ManyCoreFixTest64.exe IMAGE_FILE_MACHINE_AMD64 "kernel32.dll"
+check dist/tests/ManyCoreFixTestDll.dll IMAGE_FILE_MACHINE_I386 "kernel32.dll"
+check dist/tests/ManyCoreFixTestDllLate.dll IMAGE_FILE_MACHINE_I386 "kernel32.dll"
+check dist/tests/ManyCoreFixTestDll64.dll IMAGE_FILE_MACHINE_AMD64 "kernel32.dll"
+check dist/tests/ManyCoreFixTestDllLate64.dll IMAGE_FILE_MACHINE_AMD64 "kernel32.dll"
 [ $fail = 0 ] && echo "All build checks passed." || exit 1

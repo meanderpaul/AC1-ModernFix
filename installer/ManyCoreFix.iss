@@ -9,7 +9,7 @@
 ;   - uninstalls from Windows "Installed apps" (removes it from every game it was installed to)
 ; Copyright (c) 2026 Meanderpaul_gaming. MIT License.
 
-#define AppVersion "1.0.0"
+#define AppVersion "1.1.0"
 
 [Setup]
 AppId={{3D7F2B91-5C4E-4A86-B1D2-0C0FEC0FE001}
@@ -108,6 +108,35 @@ begin
   end;
 end;
 
+{ Games with a dedicated fix: ManyCoreFix only covers their CPU crash. }
+function DedicatedFix(const ExeName: String): String;
+var
+  N: String;
+begin
+  N := Lowercase(ExeName);
+  if (N = 'assassinscreed_dx9.exe') or (N = 'assassinscreed_dx10.exe') then
+    Result := 'Assassin''s Creed'
+  else if N = 'prototypef.exe' then
+    Result := 'Prototype (2009)'
+  else if N = 'prototype2.exe' then
+    Result := 'Prototype 2'
+  else
+    Result := '';
+end;
+
+function DedicatedFixUrl(const ExeName: String): String;
+var
+  N: String;
+begin
+  N := Lowercase(ExeName);
+  if N = 'prototypef.exe' then
+    Result := 'https://github.com/meanderpaul/Prototype-ModernFix'
+  else if N = 'prototype2.exe' then
+    Result := 'https://github.com/meanderpaul/Prototype2-ModernFix'
+  else
+    Result := 'https://github.com/meanderpaul/AC1-ModernFix';
+end;
+
 function Is64Game(): Boolean;
 begin
   Result := Game64;
@@ -144,8 +173,10 @@ begin
   CpuPage := CreateInputQueryPage(ExePage.ID, 'How many CPU threads?',
     'The game will use, and see, at most this many CPU threads.',
     'Start with 8. If the game still crashes, run this installer again with 4, then 2.' + #13#10#13#10 +
-    'Suggested starting points: Prototype 4, Far Cry 2 and 3 8, Rocksmith 2014 8, ' +
-    'Medal of Honor: Airborne 16, Child of Light 8, Fallout 3 2.');
+    'Suggested starting points: Far Cry 2 and 3 8, Rocksmith 2014 8, ' +
+    'Medal of Honor: Airborne 16, Child of Light 8, Fallout 3 2.' + #13#10#13#10 +
+    'ManyCoreFix only fixes the CPU core/thread crash. Assassin''s Creed, Prototype and Prototype 2 ' +
+    'have their own fixes that cover their other bugs too: use those instead.');
   CpuPage.Add('MaxCPUs (1-64):', False);
   CpuPage.Values[0] := '8';
 
@@ -192,6 +223,13 @@ begin
       MsgBox('That doesn''t look like a Windows game .exe. Pick the game''s main .exe file.', mbError, MB_OK);
       Result := False;
     end
+    else if (DedicatedFix(ExtractFileName(ExePage.Values[0])) <> '') and
+            (MsgBox('This looks like ' + DedicatedFix(ExtractFileName(ExePage.Values[0])) + '.' + #13#10#13#10 +
+                    'ManyCoreFix only fixes the CPU core/thread crash. That game has its own fix, ' +
+                    'which also covers its other modern-PC bugs:' + #13#10 +
+                    DedicatedFixUrl(ExtractFileName(ExePage.Values[0])) + #13#10#13#10 +
+                    'Use that instead of ManyCoreFix. Install ManyCoreFix anyway?', mbConfirmation, MB_YESNO or MB_DEFBUTTON2) = IDNO) then
+      Result := False
     else
     begin
       Game64 := Bits = 64;

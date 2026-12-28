@@ -70,7 +70,9 @@ In `scripts\AC1AffinityFix.ini`:
 
 ## Other old games: ManyCoreFix
 
-Other games that crash on many-core CPUs (Prototype, Far Cry 2/3, Child of Light and more) can try **[ManyCoreFix](docs/MANYCOREFIX.md)**, the general version of AC1AffinityFix for 32- and 64-bit games. It's in beta; reports welcome.
+Other games that crash on many-core CPUs (Far Cry 2/3, Child of Light and more) can try **[ManyCoreFix](docs/MANYCOREFIX.md)**, the general version of AC1AffinityFix for 32- and 64-bit games. It's in beta; reports welcome.
+
+ManyCoreFix only fixes the CPU core/thread crash, not a game's other bugs. Prototype and Prototype 2 have dedicated fixes that cover the rest: [Prototype Modern Fix](https://github.com/meanderpaul/Prototype-ModernFix) and [Prototype 2 Modern Fix](https://github.com/meanderpaul/Prototype2-ModernFix).
 
 ## Docs
 

@@ -3,9 +3,10 @@
 #   dist/AC1AffinityFix.asi        AC1 plugin (32-bit)
 #   dist/ManyCoreFix.asi           many-core fix for 32-bit games
 #   dist/ManyCoreFix64.asi         many-core fix for 64-bit games
-#   dist/tests/ManyCoreFixTest*.exe  test programs, run by CI on Windows
+#   dist/tests/ManyCoreFixTest*.exe  test programs, run on Windows (see docs/BUILDING.md)
+#   dist/tests/ManyCoreFixTestDll*.dll  "engine DLLs" the test program loads before and after the plugin
 # Warnings are errors, so a build either comes out clean or fails.
-# The AC1 installer (installer/AC1ModernFix.iss) is built afterwards with Inno Setup on Windows (CI does it).
+# The installers (installer/*.iss) are built afterwards with Inno Setup on Windows.
 set -e
 cd "$(dirname "$0")"
 LLVM_BIN="${LLVM_BIN:-$(dirname "$(command -v lld-link || echo /usr/lib/llvm-18/bin/lld-link)")}"
@@ -51,6 +52,10 @@ for a in x86 x64; do
   implib build/manycorefix/kernel32.def $a "$OBJ/$a/mcf-kernel32.lib"
   cc $a src/manycorefix/ManyCoreFix.c "$OBJ/$a/ManyCoreFix.obj"
   link $a dll DllMain "dist/ManyCoreFix$suffix.asi" "$OBJ/$a/ManyCoreFix.obj" "$OBJ/$a/mcf-kernel32.lib"
+  cc $a tests/ManyCoreFixTestDll.c "$OBJ/$a/ManyCoreFixTestDll.obj"
+  for d in ManyCoreFixTestDll ManyCoreFixTestDllLate; do
+    link $a dll DllMain "dist/tests/$d$suffix.dll" "$OBJ/$a/ManyCoreFixTestDll.obj" "$OBJ/$a/mcf-kernel32.lib"
+  done
   cc $a tests/ManyCoreFixTest.c "$OBJ/$a/ManyCoreFixTest.obj"
   link $a exe entry "dist/tests/ManyCoreFixTest$suffix.exe" /subsystem:console "$OBJ/$a/ManyCoreFixTest.obj" "$OBJ/$a/mcf-kernel32.lib"
 done
